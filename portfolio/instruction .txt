@@ -1,0 +1,784 @@
+ for home.html 
+ Complete Image Resize Guide for Your Website
+1. Profile Image (Hero Section)
+Current CSS:
+css.profile-image {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+Size Options:
+Small Profile (150x150px):
+css.profile-image {
+    width: 150px;
+    height: 150px;
+    /* rest stays the same */
+}
+Medium Profile (200x200px):
+css.profile-image {
+    width: 200px;
+    height: 200px;
+    /* rest stays the same */
+}
+Large Profile (300x300px):
+css.profile-image {
+    width: 300px;
+    height: 300px;
+    /* rest stays the same */
+}
+2. Carousel Images
+Method 1: Add Custom CSS for Fixed Height
+css.carousel-item img {
+    height: 300px;        /* Change this value */
+    object-fit: cover;    /* Maintains aspect ratio */
+}
+Height Options:
+
+Small carousel: height: 250px;
+Medium carousel: height: 400px;
+Large carousel: height: 600px;
+
+Method 2: Change Picsum URL Dimensions
+html<!-- Current (2000x500): -->
+<img src="https://picsum.photos/2000/500?grayscale&random=1" class="d-block w-100" alt="...">
+
+<!-- Smaller (1600x300): -->
+<img src="https://picsum.photos/1600/300?grayscale&random=1" class="d-block w-100" alt="...">
+
+<!-- Medium (1800x400): -->
+<img src="https://picsum.photos/1800/400?grayscale&random=1" class="d-block w-100" alt="...">
+
+<!-- Larger (2000x600): -->
+<img src="https://picsum.photos/2000/600?grayscale&random=1" class="d-block w-100" alt="...">
+3. Hero Background Image
+Current CSS:
+css.hero-jumbotron {
+    background: linear-gradient(rgba(0, 0, 0, 0.705), rgba(0, 0, 0, 0.5)),
+        url("{% static 'images/IMG_20250705_101601747.jpg' %}") center/cover;
+}
+Background Size Options:
+Cover (fills entire area, may crop):
+cssbackground: url("image.jpg") center/cover;
+Contain (shows entire image, may have empty space):
+cssbackground: url("image.jpg") center/contain;
+Auto (original size):
+cssbackground: url("image.jpg") center/auto;
+Custom percentage:
+cssbackground: url("image.jpg") center/80%;
+4. Mobile Responsive Sizes
+Current Mobile CSS:
+css@media (max-width: 768px) {
+    .profile-image {
+        width: 180px;
+        height: 180px;
+        margin-bottom: 2rem;
+    }
+}
+Mobile Size Options:
+Small Mobile:
+css@media (max-width: 768px) {
+    .profile-image {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 2rem;
+    }
+}
+Medium Mobile:
+css@media (max-width: 768px) {
+    .profile-image {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 2rem;
+    }
+}
+5. Complete CSS Modifications
+Option A: Smaller Overall
+css/* Smaller profile image */
+.profile-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+/* Smaller carousel */
+.carousel-item img {
+    height: 300px;
+    object-fit: cover;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .profile-image {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 2rem;
+    }
+}
+Option B: Larger Overall
+css/* Larger profile image */
+.profile-image {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+/* Larger carousel */
+.carousel-item img {
+    height: 600px;
+    object-fit: cover;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .profile-image {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 2rem;
+    }
+}
+6. Where to Add These Changes
+
+In your HTML file: Add the CSS within the existing <style> tags in the <head> section
+Replace existing rules: Find the existing .profile-image CSS and replace it with your chosen size
+Add new rules: Add the carousel image CSS as a new rule
+
+7. Quick Reference
+Image Properties:
+
+width and height - Fixed dimensions
+max-width: 100% - Makes image responsive
+object-fit: cover - Crops image to fit container
+object-fit: contain - Fits entire image in container
+border-radius: 50% - Makes image circular
+
+Background Properties:
+
+background-size: cover - Fills container, may crop
+background-size: contain - Fits entire image
+background-size: auto - Original size
+background-size: 50% - Custom size percentage
+
+8. Example Implementation
+To make all images smaller, add this to your existing <style> section:
+css/* Override existing profile image size */
+.profile-image {
+    width: 180px !important;
+    height: 180px !important;
+}
+
+/* Add carousel image height control */
+.carousel-item img {
+    height: 350px;
+    object-fit: cover;
+}
+
+/* Update mobile size */
+@media (max-width: 768px) {
+    .profile-image {
+        width: 130px !important;
+        height: 130px !important;
+    }
+}
+Note: The !important is used to override existing styles. It's better to replace the original CSS rules instead of using !important.
+
+ for about.html
+ # About Page - Complete Image Resize Guide
+
+## 1. Profile Image (Main Profile Picture with Animated Border)
+
+### Current CSS:
+```css
+.profile-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+```
+
+### Size Options:
+
+**Small Profile (120x120px):**
+```css
+.profile-image {
+    width: 120px;
+    height: 120px;
+    /* rest stays the same */
+}
+```
+
+**Medium Profile (150x150px):**
+```css
+.profile-image {
+    width: 150px;
+    height: 150px;
+    /* rest stays the same */
+}
+```
+
+**Large Profile (220x220px):**
+```css
+.profile-image {
+    width: 220px;
+    height: 220px;
+    /* rest stays the same */
+}
+```
+
+**Extra Large Profile (280x280px):**
+```css
+.profile-image {
+    width: 280px;
+    height: 280px;
+    /* rest stays the same */
+}
+```
+
+## 2. Card Images (Education, Hobbies, Strengths, Goals, Skills)
+
+### Current CSS:
+```css
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 200px;
+    object-fit: cover;
+}
+```
+
+### Height Options:
+
+**Small Cards (150px):**
+```css
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 150px;
+    object-fit: cover;
+}
+```
+
+**Medium Cards (180px):**
+```css
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 180px;
+    object-fit: cover;
+}
+```
+
+**Large Cards (250px):**
+```css
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 250px;
+    object-fit: cover;
+}
+```
+
+**Extra Large Cards (300px):**
+```css
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 300px;
+    object-fit: cover;
+}
+```
+
+## 3. Full Page Background Image
+
+### Current CSS:
+```css
+.full-page-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)),
+        url("https://picsum.photos/2000/1200?grayscale&random=2");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    filter: blur(2px);
+    z-index: -1;
+}
+```
+
+### Background Size Options:
+
+**Cover (fills entire screen, may crop):**
+```css
+background-size: cover;
+```
+
+**Contain (shows entire image, may have empty space):**
+```css
+background-size: contain;
+```
+
+**Auto (original size):**
+```css
+background-size: auto;
+```
+
+**Custom size:**
+```css
+background-size: 80%;
+```
+
+### Change Background Image URL:
+```css
+/* Smaller resolution for faster loading */
+background: url("https://picsum.photos/1600/900?grayscale&random=2");
+
+/* Higher resolution for better quality */
+background: url("https://picsum.photos/2400/1600?grayscale&random=2");
+
+/* Different aspect ratio */
+background: url("https://picsum.photos/1920/1080?grayscale&random=2");
+```
+
+## 4. Individual Card Image Sources
+
+### Education Card:
+```html
+<!-- Current -->
+<img src="{% static 'images/DSC_1129.jpg' %}" class="card-img" alt="Education">
+
+<!-- Alternative placeholder -->
+<img src="https://picsum.photos/400/300?tech&random=1" class="card-img" alt="Education">
+```
+
+### Hobbies Card:
+```html
+<!-- Current -->
+<img src="https://picsum.photos/200/300?grayscale" class="card-img" alt="Hobbies">
+
+<!-- Better sized alternative -->
+<img src="https://picsum.photos/400/300?creative&random=2" class="card-img" alt="Hobbies">
+```
+
+### Strengths Card:
+```html
+<!-- Current -->
+<img src="{% static 'images/untitled-1-9.jpg' %}" class="card-img" alt="Strengths">
+
+<!-- Alternative placeholder -->
+<img src="https://picsum.photos/400/300?business&random=3" class="card-img" alt="Strengths">
+```
+
+### Goals Card:
+```html
+<!-- Current -->
+<img src="https://images.unsplash.com/photo-1624916145576-5b5772d9bccb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDN8fHxlbnwwfHx8fHw%3D" class="card-img" alt="Goals">
+
+<!-- Simpler alternative -->
+<img src="https://picsum.photos/400/300?future&random=4" class="card-img" alt="Goals">
+```
+
+### Skills Card:
+```html
+<!-- Current -->
+<img src="https://picsum.photos/200/300?grayscale&blur=2" class="card-img" alt="Skills">
+
+<!-- Better sized alternative -->
+<img src="https://picsum.photos/400/300?tech&blur=1&random=5" class="card-img" alt="Skills">
+```
+
+## 5. Complete Resize Options
+
+### Option A: Smaller Overall Design
+```css
+/* Smaller profile image */
+.profile-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+/* Smaller card images */
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* Adjust profile image container padding */
+.profile-image-container {
+    padding: 6px;
+}
+```
+
+### Option B: Larger Overall Design
+```css
+/* Larger profile image */
+.profile-image {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+/* Larger card images */
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 280px;
+    object-fit: cover;
+}
+
+/* Adjust profile image container padding */
+.profile-image-container {
+    padding: 10px;
+}
+```
+
+### Option C: Mobile-Friendly Responsive
+```css
+/* Responsive profile image */
+.profile-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsive card images */
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .profile-image {
+        width: 120px;
+        height: 120px;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+    
+    .card-img {
+        height: 150px;
+        border-radius: 15px 15px 0 0;
+    }
+    
+    .profile-image-container {
+        padding: 5px;
+        margin: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .card-img {
+        height: 120px;
+    }
+}
+```
+
+## 6. Advanced Customizations
+
+### Change Profile Image Border Style:
+```css
+.profile-image {
+    /* Current border */
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    
+    /* Thicker border */
+    border: 6px solid rgba(255, 255, 255, 0.9);
+    
+    /* Colored border */
+    border: 4px solid #007bff;
+    
+    /* Gradient border (remove existing border first) */
+    border: none;
+    box-shadow: 0 0 0 4px #007bff, 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+```
+
+### Adjust Animated Border Container:
+```css
+.profile-image-container {
+    position: relative;
+    display: inline-block;
+    margin: 20px;
+    padding: 8px;          /* Change this for border thickness */
+    border-radius: 50%;
+    background: linear-gradient(45deg, 
+        #000000, #2a2a2b9f, #7b7e83, #dfe7e4, 
+        #22211f, #1b1a1a, #ffffff);
+    background-size: 300% 300%;
+    animation: gradientBorder 4s ease infinite;
+    box-shadow: 0 0 30px rgb(0, 0, 0);
+}
+
+/* For smaller border animation */
+.profile-image-container {
+    padding: 5px;  /* Thinner animated border */
+}
+
+/* For larger border animation */
+.profile-image-container {
+    padding: 12px; /* Thicker animated border */
+}
+```
+
+### Card Image Positioning:
+```css
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 200px;
+    object-fit: cover;
+    
+    /* Change image positioning */
+    object-position: center;     /* Default */
+    object-position: top;        /* Focus on top of image */
+    object-position: bottom;     /* Focus on bottom of image */
+    object-position: left;       /* Focus on left side */
+    object-position: right;      /* Focus on right side */
+}
+```
+
+## 7. Quick Implementation Guide
+
+### To apply smaller images across the page:
+1. Find the existing `.profile-image` CSS in your `<style>` section
+2. Replace the width and height values with smaller ones
+3. Find the existing `.card-img` CSS and reduce the height value
+4. Test on different screen sizes
+
+### Copy-paste smaller design:
+```css
+/* Add this to your existing <style> section */
+.profile-image {
+    width: 140px !important;
+    height: 140px !important;
+}
+
+.card-img {
+    height: 160px !important;
+}
+
+.profile-image-container {
+    padding: 6px !important;
+}
+```
+
+### Copy-paste larger design:
+```css
+/* Add this to your existing <style> section */
+.profile-image {
+    width: 240px !important;
+    height: 240px !important;
+}
+
+.card-img {
+    height: 280px !important;
+}
+
+.profile-image-container {
+    padding: 10px !important;
+}
+```
+
+## 8. Specific Individual Card Image Resizing
+
+### Method 1: Using CSS Classes (Recommended)
+
+**Step 1: Add specific classes to your HTML cards**
+
+```html
+<!-- Education Card (Large) -->
+<div class="col-md-4">
+    <img src="{% static 'images/DSC_1129.jpg' %}" class="card-img card-img-large" alt="Education">
+</div>
+
+<!-- Hobbies Card (Small) -->
+<div class="col-md-4">
+    <img src="https://picsum.photos/200/300?grayscale" class="card-img card-img-small" alt="Hobbies">
+</div>
+
+<!-- Strengths Card (Medium) -->
+<div class="col-md-4">
+    <img src="{% static 'images/untitled-1-9.jpg' %}" class="card-img card-img-medium" alt="Strengths">
+</div>
+
+<!-- Goals Card (Extra Large) -->
+<div class="col-md-4">
+    <img src="https://images.unsplash.com/photo-1624916145576-5b5772d9bccb" class="card-img card-img-xlarge" alt="Goals">
+</div>
+
+<!-- Skills Card (Tiny) -->
+<div class="col-md-4">
+    <img src="https://picsum.photos/200/300?grayscale&blur=2" class="card-img card-img-tiny" alt="Skills">
+</div>
+```
+
+**Step 2: Add CSS for specific card sizes**
+
+```css
+/* Keep original card-img for default sizing */
+.card-img {
+    border-radius: 15px 0 0 15px;
+    height: 200px;
+    object-fit: cover;
+    transition: height 0.3s ease;
+}
+
+/* Specific size classes */
+.card-img-tiny {
+    height: 120px !important;
+}
+
+.card-img-small {
+    height: 150px !important;
+}
+
+.card-img-medium {
+    height: 180px !important;
+}
+
+.card-img-large {
+    height: 250px !important;
+}
+
+.card-img-xlarge {
+    height: 300px !important;
+}
+
+.card-img-huge {
+    height: 350px !important;
+}
+
+/* Mobile responsive adjustments for specific sizes */
+@media (max-width: 768px) {
+    .card-img-tiny { height: 100px !important; }
+    .card-img-small { height: 120px !important; }
+    .card-img-medium { height: 140px !important; }
+    .card-img-large { height: 180px !important; }
+    .card-img-xlarge { height: 220px !important; }
+    .card-img-huge { height: 260px !important; }
+}
+```
+
+### Method 2: Using Unique IDs
+
+**Add IDs to specific images:**
+
+```html
+<!-- Education Card -->
+<img src="{% static 'images/DSC_1129.jpg' %}" class="card-img" id="education-img" alt="Education">
+
+<!-- Hobbies Card -->
+<img src="https://picsum.photos/200/300?grayscale" class="card-img" id="hobbies-img" alt="Hobbies">
+
+<!-- And so on for other cards... -->
+```
+
+**CSS for specific IDs:**
+
+```css
+#education-img { height: 250px; }
+#hobbies-img { height: 150px; }
+#strengths-img { height: 180px; }
+#goals-img { height: 300px; }
+#skills-img { height: 120px; }
+```
+
+### Method 3: Using nth-child Selectors
+
+```css
+/* Target specific cards by position */
+.collapse-section:nth-child(3) .card-img { height: 250px; } /* Education */
+.collapse-section:nth-child(4) .card-img { height: 150px; } /* Hobbies */
+.collapse-section:nth-child(5) .card-img { height: 180px; } /* Strengths */
+.collapse-section:nth-child(6) .card-img { height: 300px; } /* Goals */
+.collapse-section:nth-child(7) .card-img { height: 120px; } /* Skills */
+```
+
+### Method 4: Using Data Attributes
+
+**HTML with data attributes:**
+
+```html
+<img src="{% static 'images/DSC_1129.jpg' %}" class="card-img" data-size="large" alt="Education">
+<img src="https://picsum.photos/200/300?grayscale" class="card-img" data-size="small" alt="Hobbies">
+```
+
+**CSS for data attributes:**
+
+```css
+.card-img[data-size="tiny"] { height: 120px; }
+.card-img[data-size="small"] { height: 150px; }
+.card-img[data-size="medium"] { height: 180px; }
+.card-img[data-size="large"] { height: 250px; }
+.card-img[data-size="xlarge"] { height: 300px; }
+```
+
+### Quick Solutions for Individual Cards
+
+**Make only Education card larger:**
+```css
+.collapse-section:nth-child(3) .card-img { height: 280px !important; }
+```
+
+**Make only Skills card smaller:**
+```css
+.collapse-section:nth-child(7) .card-img { height: 120px !important; }
+```
+
+**Make Goals card extra large:**
+```css
+.collapse-section:nth-child(6) .card-img { height: 320px !important; }
+```
+
+## 9. Notes
+
+- The `!important` declarations will override existing styles
+- For cleaner code, replace the original CSS rules instead of using `!important`
+- The `object-fit: cover` property ensures images maintain their aspect ratio while filling the container
+- The profile image has an animated gradient border that will scale with the image size
+- All card images use the same `.card-img` class, so changing it affects all cards unless you use specific targeting
+- The background image is fixed and covers the entire viewport
+- Consider mobile responsiveness when making significant size changes
+- **Method 1 (CSS Classes)** is recommended for individual card sizing as it's most maintainable
